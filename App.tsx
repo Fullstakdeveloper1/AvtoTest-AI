@@ -28,6 +28,7 @@ import { ResultsScreen } from './src/screens/ResultsScreen';
 import { BottomNavBar, MainTab } from './src/components/BottomNavBar';
 import { ExamEngine } from './src/data/realExamBank';
 import { AiService } from './src/services/aiService';
+import { deleteRegisteredAccount } from './src/services/accountStorage';
 
 type ScreenState =
   | 'onboarding'
@@ -219,6 +220,31 @@ export default function App() {
       console.warn('Failed to remove user profile', err);
     }
     setCurrentScreen('auth');
+  };
+
+  const handleDeleteAccount = async () => {
+    try {
+      await deleteRegisteredAccount(userProfile.phone);
+      await AsyncStorage.multiRemove([
+        USER_PROFILE_STORAGE_KEY,
+        STUDY_PROGRESS_STORAGE_KEY,
+        EXAM_HISTORY_STORAGE_KEY,
+      ]);
+      setUserProfile(defaultUserProfile);
+      setProgress(defaultProgress);
+      setExamHistory([]);
+      setStudyStartedAt(null);
+      setCurrentScreen('auth');
+    } catch (err) {
+      console.warn('Failed to delete account and local data', err);
+      alert(
+        language === 'ru'
+          ? 'Не удалось удалить аккаунт. Попробуйте ещё раз.'
+          : language === 'uz-cyr'
+            ? 'Аккаунтни ўчириб бўлмади. Қайта уриниб кўринг.'
+            : 'Akkauntni o‘chirib bo‘lmadi. Qayta urinib ko‘ring.'
+      );
+    }
   };
 
   const [currentTicketNum, setCurrentTicketNum] = useState<number>(1);
@@ -598,6 +624,7 @@ export default function App() {
           onToggleOfflineMode={handleToggleOfflineMode}
           onSaveProfile={handleSaveProfile}
           onLogoutProfile={handleLogoutProfile}
+          onDeleteAccount={handleDeleteAccount}
           onBack={() => setCurrentScreen('home')}
           onResetProgress={handleResetProgress}
         />

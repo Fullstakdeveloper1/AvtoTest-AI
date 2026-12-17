@@ -15,8 +15,7 @@ import { Colors, ThemeColors, DarkThemeColors } from '../theme/colors';
 import { Language, UserProfile, BirthDate } from '../types';
 import { CreativeBackground } from '../components/CreativeBackground';
 import { AppleSticker } from '../components/AppleSticker';
-
-const REGISTERED_USERS_KEY = '@avtotest_registered_users_v1';
+import { REGISTERED_USERS_KEY } from '../services/accountStorage';
 
 interface StoredAccount {
   firstName: string;

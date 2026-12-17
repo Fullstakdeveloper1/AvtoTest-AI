@@ -63,12 +63,12 @@ Expo bulutli serveri avtomatik ravishda:
 
 2. **Ilova ma'lumotlari (Store listing)**:
    - **Short description (80 ta belgi)**:
-     > Avtomaktab testlari, 1200+ savollar va YHQ bo'yicha aqlli AI murabbiy.
+     > 1239 ta rasmli YHQ savollari, 62 bilet va AI murabbiy.
    - **Full description**:
      > AvtoTest AI — haydovchilik guvohnomasi imtihonlariga tayyorlanish uchun O'zbekistondagi eng zamonaviy ilova!
      > 
      > Asosiy imkoniyatlar:
-     > - 1200 dan ortiq rasmiy test savollari va 60 ta bilet
+     > - 1239 ta test savoli, 62 ta bilet va uch tilda ishlash
      > - 🤖 Sun'iy Intellekt (AI Ustoz): Har bir savolga qoidalar bo'yicha batafsil tushuntirish
      > - Avtodrom mashqlari va ko'rgazmali sxemalar
      > - Xatolar ustida ishlash va kunlik o'sish monitoringi
@@ -81,7 +81,10 @@ Expo bulutli serveri avtomatik ravishda:
    - **Ads**: "No, my app does not contain ads".
    - **Content rating**: So'rovnomani to'ldiring (Ilovada nomaqbul materiallar yo'qligini belgilang -> PEGI 3 / Everyone reytingi beriladi).
    - **Target audience**: 16+ va 18+ yosh toifasi.
-   - **Data safety**: Ilova shaxsiy ma'lumotlarni yig'maydi.
+   - **Data safety**: Ro'yxatdan o'tishda ism, telefon, tug'ilgan sana va parol qurilmada lokal saqlanadi. AI izohi so'ralganda savol matni va tanlangan javob AI xizmatiga yuboriladi. Data safety shaklida har bir ma'lumot turini va ishlatiladigan AI xizmatini amaldagi ma'lumot oqimiga qarab to'g'ri ko'rsating.
+   - **Account deletion**: Ilovada Profil → **Akkaunt va ma'lumotlarni o'chirish** yo'li mavjud. Data deletion URL sifatida quyidagi ochiq yo'riqnoma sahifasini kiriting:
+     > https://github.com/Fullstakdeveloper1/AvtoTest-AI/blob/main/ACCOUNT_DELETION.md
+   - **Data deletion form**: Play Console → **App content → Data safety → Data deletion** savollarini to'ldiring. Ilova akkaunt yaratishni qo'llab-quvvatlagani uchun ilova ichidagi o'chirish yo'li va web yo'riqnoma havolasi ikkalasi ham ko'rsatilishi kerak.
 
 4. **Relizni yuklash (Production Release)**:
    - **Production** bo'limiga o'ting.

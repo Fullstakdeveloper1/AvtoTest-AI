@@ -32,6 +32,7 @@ interface ProfileScreenProps {
   onToggleOfflineMode: (enabled: boolean) => void;
   onSaveProfile: (profile: UserProfile) => void;
   onLogoutProfile?: () => void;
+  onDeleteAccount: () => void;
   onBack: () => void;
   onResetProgress: () => void;
 }
@@ -49,6 +50,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onToggleOfflineMode,
   onSaveProfile,
   onLogoutProfile,
+  onDeleteAccount,
   onBack,
   onResetProgress,
 }) => {
@@ -247,6 +249,57 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                   </Text>
                 </TouchableOpacity>
               </View>
+              <TouchableOpacity
+                style={[styles.profileDeleteBtn, { backgroundColor: themeColors.card, borderColor: '#EF4444' }]}
+                onPress={() => {
+                  const title =
+                    language === 'ru'
+                      ? 'Удалить аккаунт и данные?'
+                      : language === 'uz-cyr'
+                        ? 'Аккаунт ва маълумотлар ўчирилсинми?'
+                        : 'Akkaunt va ma’lumotlar o‘chirilsinmi?';
+                  const message =
+                    language === 'ru'
+                      ? 'Аккаунт на этом устройстве, результаты и история тестов будут удалены без возможности восстановления.'
+                      : language === 'uz-cyr'
+                        ? 'Ушбу қурилмадаги аккаунт, натижалар ва тестлар тарихи тиклаб бўлмайдиган тарзда ўчирилади.'
+                        : 'Ushbu qurilmadagi akkaunt, natijalar va testlar tarixi qayta tiklab bo‘lmaydigan tarzda o‘chiriladi.';
+                  if (Platform.OS === 'web') {
+                    if (typeof window !== 'undefined' && window.confirm(`${title}\n\n${message}`)) {
+                      onDeleteAccount();
+                    }
+                  } else {
+                    Alert.alert(title, message, [
+                      { text: t.no, style: 'cancel' },
+                      {
+                        text: language === 'ru' ? 'Удалить' : language === 'uz-cyr' ? 'Ўчириш' : 'O‘chirish',
+                        style: 'destructive',
+                        onPress: onDeleteAccount,
+                      },
+                    ]);
+                  }
+                }}
+                activeOpacity={0.8}
+              >
+                <Text style={[styles.profileLogoutBtnText, { color: '#EF4444', fontSize: 13 * fontScale }]}>
+                  🗑️ {language === 'ru' ? 'Удалить аккаунт и данные' : language === 'uz-cyr' ? 'Аккаунт ва маълумотларни ўчириш' : 'Akkaunt va ma’lumotlarni o‘chirish'}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  void Linking.openURL('https://github.com/Fullstakdeveloper1/AvtoTest-AI/blob/main/ACCOUNT_DELETION.md')
+                    .catch((err) => console.warn('Failed to open account deletion guide', err));
+                }}
+                activeOpacity={0.7}
+              >
+                <Text style={[styles.accountDeletionHelp, { color: themeColors.cyan, fontSize: 12 * fontScale }]}>
+                  {language === 'ru'
+                    ? 'Инструкция по удалению аккаунта'
+                    : language === 'uz-cyr'
+                      ? 'Аккаунтни ўчириш бўйича йўриқнома'
+                      : 'Akkauntni o‘chirish bo‘yicha yo‘riqnoma'}
+                </Text>
+              </TouchableOpacity>
             </View>
           ) : (
             <TouchableOpacity
@@ -846,6 +899,22 @@ const styles = StyleSheet.create({
   },
   profileLogoutBtnText: {
     fontWeight: '700',
+  },
+  profileDeleteBtn: {
+    width: '100%',
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingVertical: 11,
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 10,
+  },
+  accountDeletionHelp: {
+    textAlign: 'center',
+    textDecorationLine: 'underline',
+    marginTop: 10,
+    padding: 4,
   },
   sectionHeaderTitle: {
     fontSize: 12,
