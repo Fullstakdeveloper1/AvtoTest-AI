@@ -78,7 +78,7 @@ Expo bulutli serveri avtomatik ravishda:
 3. **Ilova xavfsizligi va qoidalari (Policy)**:
    - **Privacy Policy**: Tayyorlagan maxfiylik siyosati havolangizni kiriting.
    - **App access**: Ilova kirish talab qiladi. Google Play tekshiruvchisi uchun ilovadagi **Kirish** bo'limiga quyidagi demo ma'lumotlarini qo'lda kiriting:
-     > Login: `0000000`
+     > Login: `90 1234567`
      > Parol: `AvtoTestDemo2026`
    - Demo akkaunt ilova ichida ishlaydi, ro'yxatdan o'tishni talab qilmaydi va serverda ma'lumot saqlamaydi.
    - **Ads**: "No, my app does not contain ads".
