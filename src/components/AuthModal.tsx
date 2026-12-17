@@ -14,6 +14,7 @@ import {
 import { ThemeColors } from '../theme/colors';
 import { Language, UserProfile } from '../types';
 import { getTranslation, MONTHS_MAP, calculateAge } from '../i18n/translations';
+import { updateRegisteredAccountProfile } from '../services/accountStorage';
 
 interface AuthModalProps {
   visible: boolean;
@@ -76,7 +77,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const calculatedAge = calculateAge(selectedDay, selectedMonth, selectedYear);
 
   // Ro'yxatdan o'tish yoki tahrirlashni saqlash
-  const handleSave = () => {
+  const handleSave = async () => {
     const trimmedFirst = firstName.trim();
     const trimmedLast = lastName.trim();
     const cleanPhone = phone.replace(/[^\d+]/g, '');
@@ -103,8 +104,23 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       },
     };
 
-    onSaveProfile(updatedProfile);
-    onClose();
+    try {
+      if (userProfile.isLoggedIn) {
+        await updateRegisteredAccountProfile(userProfile.phone, updatedProfile);
+      }
+      onSaveProfile(updatedProfile);
+      onClose();
+    } catch (err) {
+      console.warn('Failed to update registered account', err);
+      Alert.alert(
+        t.authTitle,
+        language === 'ru'
+          ? 'Не удалось сохранить аккаунт. Проверьте номер телефона и попробуйте снова.'
+          : language === 'uz-cyr'
+            ? 'Аккаунтни сақлаб бўлмади. Телефон рақамини текшириб, қайта уриниб кўринг.'
+            : 'Akkauntni saqlab bo‘lmadi. Telefon raqamini tekshirib, qayta urinib ko‘ring.'
+      );
+    }
   };
 
   const handleConfirmLogout = () => {
