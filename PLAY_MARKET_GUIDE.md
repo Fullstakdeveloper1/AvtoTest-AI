@@ -77,7 +77,10 @@ Expo bulutli serveri avtomatik ravishda:
 
 3. **Ilova xavfsizligi va qoidalari (Policy)**:
    - **Privacy Policy**: Tayyorlagan maxfiylik siyosati havolangizni kiriting.
-   - **App access**: "All functionality is available without special access".
+   - **App access**: Ilova kirish talab qiladi. Google Play tekshiruvchisi uchun Login bo'limida quyidagi demo ma'lumotlarini kiriting yoki **Demo ma'lumotlarini to'ldirish** tugmasidan foydalaning:
+     > Login: `0000000`
+     > Parol: `AvtoTestDemo2026`
+   - Demo akkaunt ilova ichida ishlaydi, ro'yxatdan o'tishni talab qilmaydi va serverda ma'lumot saqlamaydi.
    - **Ads**: "No, my app does not contain ads".
    - **Content rating**: So'rovnomani to'ldiring (Ilovada nomaqbul materiallar yo'qligini belgilang -> PEGI 3 / Everyone reytingi beriladi).
    - **Target audience**: 16+ va 18+ yosh toifasi.
