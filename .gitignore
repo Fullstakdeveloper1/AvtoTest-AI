@@ -1,2 +1,6 @@
-node_modules
-.expo
+*
+!.gitignore
+!README.md
+!PLAY_MARKET_GUIDE.md
+!PRIVACY_POLICY.md
+!ACCOUNT_DELETION.md
